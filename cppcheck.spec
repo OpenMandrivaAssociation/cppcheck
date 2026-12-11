@@ -2,7 +2,7 @@
 %define _empty_manifest_terminate_build 0
 
 Name:		cppcheck
-Version:	2.21.1
+Version:	2.22.0
 Release:	1
 License:	GPLv3+
 Summary:	Static analysis tool for C/C++
@@ -45,7 +45,7 @@ install -m 0644 man/cppcheck.1 %{buildroot}/%{_mandir}/man1
 rm -f %{buildroot}%{_bindir}/*.py
 
 %files
-%doc AUTHORS readme.txt
+%doc AUTHORS readme.md
 %{_mandir}/man1/cppcheck.1*
 %{_bindir}/cppcheck
 %{_bindir}/cppcheck-htmlreport
