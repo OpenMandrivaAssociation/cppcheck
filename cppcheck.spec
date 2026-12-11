@@ -35,7 +35,9 @@ xsltproc --nonet --param man.charmap.use.subset "0" \
    cppcheck.1.xml
 
 %check
-CXXFLAGS="%{optflags}" LDFLAGS="%{ldflags}" CXX="%{__cxx} -std=c++11" make HAVE_RULES=yes TINYXML="-ltinyxml2" test
+# The library objects were compiled with FILESDIR. filesdir compares
+# the printed path with that macro, so the test build needs it too.
+CXXFLAGS="%{optflags}" LDFLAGS="%{ldflags}" CXX="%{__cxx} -std=c++11" make HAVE_RULES=yes TINYXML="-ltinyxml2" FILESDIR=%{_datadir}/cppcheck test
 
 %install
 %makeinstall DESTDIR=%{buildroot} HAVE_RULES=yes TINYXML="-ltinyxml2" FILESDIR=%{_datadir}/cppcheck
