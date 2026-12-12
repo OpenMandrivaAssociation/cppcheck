@@ -2,7 +2,7 @@
 %define _empty_manifest_terminate_build 0
 
 Name:		cppcheck
-Version:	2.22.0
+Version:	2.23.0
 Release:	1
 License:	GPLv3+
 Summary:	Static analysis tool for C/C++
@@ -11,7 +11,7 @@ Url:		https://cppcheck.sourceforge.net/
 Source0:	https://github.com/danmar/cppcheck/archive/refs/tags/%{version}/%{name}-%{version}.tar.gz
 BuildRequires:	docbook-style-xsl
 BuildRequires:	xsltproc
-BuildRequires:	pcre-devel
+BuildRequires:	pkgconfig(libpcre2-8)
 BuildRequires:	tinyxml2-devel
 BuildRequires:	which
 BuildRequires:	make
